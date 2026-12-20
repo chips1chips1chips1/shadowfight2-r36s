@@ -1,0 +1,18 @@
+{
+  "version": 4,
+  "name": "shadowfight2.zip",
+  "items": ["Shadow Fight 2.sh", "shadowfight2"],
+  "items_opt": [],
+  "attr": {
+    "title": "Shadow Fight 2 (shadowfight2-vita)",
+    "porter": "R36S adaptation of franciscoclou/shadowfight2-vita",
+    "desc": "Shadow Fight 2 1.9.38 running its original ARM code, using your own APK.",
+    "inst": "Run the builder on a PC with your own Shadow Fight 2 1.9.38 APK and copy the result to ports. See README.md.",
+    "genres": ["action", "fighting"],
+    "image": {},
+    "rtr": false,
+    "exp": false,
+    "runtime": null,
+    "reqs": []
+  }
+}

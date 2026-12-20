@@ -1,0 +1,65 @@
+# --- build output ---
+build/
+build-*/
+release/
+*.velf
+*.self
+*.vpk
+eboot.bin
+param.sfo
+
+# --- the original game, and anything extracted from it ---
+# Never commit these. apk/ is the unpacked retail APK; game_out/ is the
+# decompressed .s3e and data tree baked out of it. Neither is ours to
+# redistribute.
+apk/
+game_out/
+
+# --- derived artifacts ---
+/ghidra/
+
+# --- runtime debugging artifacts ---
+debug*.log
+psp2core-*.psp2dmp
+dumps/
+
+# --- local development tools, kept out of the repo ---
+tests/
+art/
+docker/harness/
+docs/PLAN.md
+scripts/check_quests.py
+scripts/deploy.sh
+scripts/func_strings.py
+scripts/getdump.sh
+scripts/ghidra/
+scripts/ghidra_game.sh
+scripts/harness.sh
+scripts/hud_reference.py
+scripts/log.sh
+scripts/make_livearea.py
+scripts/make_livearea.sh
+scripts/make_ui_art.py
+scripts/package_full.sh
+scripts/parsedump.sh
+scripts/profile_report.py
+scripts/pull_save.sh
+scripts/rea.sh
+scripts/setup.sh
+
+# --- local overrides ---
+# Per-machine IPs etc. See scripts/env.sh.
+scripts/env.local.sh
+
+# --- editor / os ---
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+*.o
+*.a
+.DS_Store
+CLAUDE.md
+
+# --- saves pulled off the Vita ---
+saves/
