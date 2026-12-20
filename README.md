@@ -50,9 +50,7 @@ Optional: Python **Pillow**, only if you want to change the cursor picture (see 
 4. Leave the window open. The first run downloads the packs and compiles SDL2, which takes a while; later runs skip
    anything already done.
 
-The window shows one line per step (`[1/6] Build tools` ... `[6/6] Assemble the port folder`) and one line per source
-file while compiling. Compiler warnings and tool output are kept out of the way; if a step fails, the last lines are
-shown and the full log is saved to your Desktop as `ShadowFight2-MakePort-error.log`. A copy of the log
+If a step fails, the last lines are shown and the full log is saved to your Desktop as `ShadowFight2-MakePort-error.log`. A copy of the log
 (`build-log.txt`, plain UTF-8) is also placed in the output folder.
 
 ### Linux / WSL
@@ -147,28 +145,12 @@ the game. To use a different picture, replace the PNG and run `python3 tools/mak
 rebuild. The arrow's tip becomes the click point; the script finds it automatically. `HEIGHT` at the top of the script is the
 cursor's height in pixels on a 480-line screen (20).
 
-## Saves
-
-The game writes its profile on nearly every click, and each save has a companion `.hash` file; a pair that does not
-match is treated as tampering and thrown away. Saves are written by a background thread: each file goes to a temporary
-file, is flushed to the card, and only then replaces the old one, with a save and its `.hash` replaced together, so a
-power cut or a kill leaves the previous save rather than an empty one. The launcher's stop signals (SIGTERM, SIGINT,
-SIGHUP) now let the game finish its pending writes before it exits. Your saves live in `ports/shadowfight2/data/ram/`
-(and `data/device_id`, which the game keys them to): keep them when you update the port by copying a new build over the
-old folder, and don't delete them.
-
 ## If it does not start
 
 Send `ports/shadowfight2/log.txt` and `ports/shadowfight2/data/debug.log`. Crashes print the faulting address both as a
 real address and as a link-time address (for Ghidra, see `docs/RE_NOTES.md`). If the build itself fails, send
 `ShadowFight2-MakePort-error.log` (Windows) or `~/sf2/work/build.log` (Linux).
 
-## What differs from the Vita port
-
-- Platform layer: `src/platform/r36s.c` (mmap, SDL2, GLES2, audio, input, cursor overlay) replaces the kubridge/vitaGL one.
-- `src/s3e/` is the Vita code with the screen size made dynamic, the input rewritten for a pad plus cursor, and a
-  case-insensitive file fallback.
-- The fight HUD discs and joystick are erased from the textures and never drawn.
 
 ## Credits and licences
 
